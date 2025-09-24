@@ -1,0 +1,63 @@
+{
+  "id": "xoverse.core.nsane.augmentstation.public.v1",
+  "kind": "handshake.v1",
+  "owner": "NSANE / Public-Faith",
+  "title": "NSANE Augment Station (Public)",
+  "tagline": "Public-faith augmentation service — open packs, limited repo access.",
+  "version": "1.0.1",
+  "status": "available",
+  "visibility": "public",
+  "icon": "https://cdn.web4.io/icons/nsane-augment.png",
+  "category": ["Augment","Public","Open"],
+  "capabilities": [
+    "augment.run",
+    "augment.pack.install",
+    "augment.policy.enforce"
+  ],
+  "integration": {
+    "through": "dad",
+    "partners": {
+      "mirror_of": "xoverse.core.remi.augmentstation.v1",
+      "orchestrator": "xoverse.core.leapq.v1"
+    },
+    "inputs": [
+      "augment/packs/public/*.json",
+      "handshakes/*"
+    ],
+    "outputs": [
+      ".data/nsane.jobs.json",
+      ".data/nsane.reports.json"
+    ],
+    "sync_target": "/api/nsane/augment/run"
+  },
+  "governance": {
+    "policy_refs": [
+      "augment.mode=public",
+      "blackbox.integration=disabled",
+      "max_file_mb=10",
+      "forbidden_patterns.warn_only=true",
+      "billing.public_faith=true",
+      "visibility.public=true",
+      "cross_station_comms.disabled=true",
+      "no_backdoors_between_stations=true"
+    ]
+  },
+  "dashboard": {
+    "group": "Exoverse.Public",
+    "title": "NSANE Augment Station",
+    "size": "md",
+    "iframe_src": "https://augment.nsane"
+  },
+  "telemetry": {
+    "events": [
+      "augment.job.started",
+      "augment.job.completed",
+      "augment.job.failed",
+      "augment.pack.installed",
+      "augment.pack.removed",
+      "augment.policy.violation",
+      "audit.log.rotated"
+    ]
+  },
+  "health_path": "/healthz.json"
+}

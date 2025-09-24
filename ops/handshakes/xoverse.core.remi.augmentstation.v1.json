@@ -1,0 +1,102 @@
+{
+  "id": "xoverse.core.remi.augmentstation.v1",
+  "kind": "handshake.v1",
+  "owner": "REMI / Internal",
+  "title": "R-E-M-I Augment Station",
+  "tagline": "Private augmentation service — sensitive packs, full repo + BlackBox access.",
+  "version": "1.0.1",
+  "status": "available",
+  "visibility": "private",
+  "icon": "https://cdn.web4.io/icons/remi-augment.png",
+  "category": ["Augment", "Internal", "Secure"],
+  "capabilities": [
+    "augment.run",
+    "augment.pack.install",
+    "augment.policy.enforce",
+    "repo.read",
+    "repo.write",
+    "blackbox.link",
+    "secrets.vault.read"
+  ],
+  "integration": {
+    "through": "dad",
+    "via": "blackbox",
+    "partners": {
+      "mirror_of": "xoverse.core.nsane.augmentstation.public.v1",
+      "orchestrator": "xoverse.core.leapq.v1",
+      "security": "xoverse.core.blackbox.v3",
+      "provenance": "xoverse.core.leapchain.v1"
+    },
+    "inputs": [
+      "augment/packs/private/*.json",
+      "augment/packs/shared/*.json",
+      "handshakes/*",
+      "repos/*"
+    ],
+    "outputs": [
+      ".data/remi.jobs.json",
+      ".data/remi.reports.json",
+      ".logs/remi.augment.ndjson"
+    ],
+    "sync_target": "/api/remi/augment/run"
+  },
+  "governance": {
+    "policy_refs": [
+      "augment.mode=private",
+      "visibility.public=false",
+      "blackbox.integration=enabled",
+      "repo.write=allowed",
+      "secrets.scope=vault.readonly",
+      "max_file_mb=200",
+      "forbidden_patterns.block=true",
+      "orchestration.via=leapq",
+      "network.egress.allowlist=[\"dad.remimediaventures.com\",\"leapq.remi\",\"blackbox.remi\"]",
+      "cross_station_comms.disabled=true",
+      "nsane.bridge.disabled=true",
+      "no_backdoors_between_stations=true"
+    ],
+    "assurances": [
+      "isolation.enforced=process,network,storage",
+      "audit.all_jobs=true",
+      "policy.violation=fail_closed"
+    ]
+  },
+  "dashboard": {
+    "group": "Exoverse.Internal",
+    "title": "R-E-M-I Augment Station",
+    "size": "lg",
+    "iframe_src": "https://augment.remi"
+  },
+  "telemetry": {
+    "events": [
+      "augment.job.started",
+      "augment.job.completed",
+      "augment.job.failed",
+      "augment.pack.installed",
+      "augment.pack.removed",
+      "augment.policy.violation",
+      "audit.log.rotated"
+    ]
+  },
+  "oobe_flags": {
+    "internal": true,
+    "airgap_enforced": true,
+    "audit_required": true
+  },
+  "meta": {
+    "created_by": "system",
+    "last_updated": "auto",
+    "checksum": "auto",
+    "cors": {
+      "allow_origins": ["https://dad.remimediaventures.com"],
+      "allow_methods": ["POST"]
+    },
+    "csp": "default-src 'none'; connect-src 'self' https://dad.remimediaventures.com; frame-ancestors 'none'"
+  },
+  "signature": {
+    "algo": "ed25519",
+    "sig": "<fill-at-upsert>",
+    "key_id": "remi-internal"
+  },
+  "health_path": "/healthz.json"
+}
